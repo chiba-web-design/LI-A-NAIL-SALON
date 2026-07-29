@@ -29,10 +29,10 @@ a {
   color: inherit;
 }
 
-/* アニメーション */
+/* 開いた瞬間＆スクロール用ふわっとアニメーション */
 .fade-in {
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(30px);
   transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .fade-in.is-visible {
@@ -75,13 +75,13 @@ header {
   transform: translateY(-1px);
 }
 
-/* ヒーローセクション */
+/* ヒーローセクション（ファーストビュー） */
 .hero {
   position: relative;
-  height: 80vh;
-  min-height: 500px;
-  background: linear-gradient(rgba(35, 30, 26, 0.35), rgba(35, 30, 26, 0.35)), 
-              url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  height: 85vh;
+  min-height: 520px;
+  background: linear-gradient(rgba(35, 30, 26, 0.3), rgba(35, 30, 26, 0.3)), 
+              url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,6 +109,24 @@ header {
   color: #f7f3ed;
   font-weight: 300;
   margin-bottom: 35px;
+}
+
+/* 特長タグ */
+.salon-features {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.feature-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  color: #fff;
+  font-size: 0.82rem;
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 /* コンテナ */
@@ -145,23 +163,6 @@ header {
   color: #9c8e82;
   margin-top: 8px;
   letter-spacing: 2px;
-}
-
-/* 特長バナー */
-.salon-features {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-.feature-tag {
-  background-color: #f3ece3;
-  color: #8c6f3d;
-  font-size: 0.82rem;
-  padding: 6px 16px;
-  border-radius: 20px;
-  border: 1px solid rgba(197, 160, 89, 0.3);
 }
 
 /* コンセプト */
@@ -261,7 +262,7 @@ header {
 /* CTA */
 .cta-section {
   text-align: center;
-  background: linear-gradient(rgba(43, 37, 33, 0.9), rgba(43, 37, 33, 0.9)), url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  background: linear-gradient(rgba(43, 37, 33, 0.85), rgba(43, 37, 33, 0.85)), url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
   color: #fff;
   padding: 80px 20px;
 }
@@ -338,7 +339,7 @@ footer {
       <span class="feature-tag">カラー500色以上</span>
     </div>
     
-    <div style="margin-top: 30px;">
+    <div style="margin-top: 35px;">
       <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">空席確認・予約する</a>
     </div>
   </div>
@@ -379,10 +380,10 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">90分アートコース（オフ・ドライケア込）</div>
-            <div class="menu-price">¥10,530</div>
+            <div class="menu-name">【HAND】ワンカラー（ドライケア込）</div>
+            <div class="menu-price">¥7,800〜</div>
           </div>
-          <div class="menu-desc">パラジェル無料＆フィルイン対応◎デザイン持ち込み可能。オフ・ケア・補強など含め、残った時間でお好きなアートができます。</div>
+          <div class="menu-desc">パラジェル無料＆フィルイン対応◎カラーは500色以上揃えております。（オフがある方＋¥1,100）</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -390,40 +391,7 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">selectコース（オフ・ドライケア込）</div>
-            <div class="menu-price">¥8,800</div>
-          </div>
-          <div class="menu-desc">30種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎長さだし、補強は別途。色変更可。オフ込み。</div>
-        </div>
-        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
-      </div>
-
-      <div class="menu-card fade-in">
-        <div>
-          <div class="menu-header">
-            <div class="menu-name">Simpleデザインコース（オフ・ドライケア込）</div>
-            <div class="menu-price">¥8,200</div>
-          </div>
-          <div class="menu-desc">14種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎色変更可。オフ込み。</div>
-        </div>
-        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
-      </div>
-
-      <div class="menu-card fade-in">
-        <div>
-          <div class="menu-header">
-            <div class="menu-name">マグネットワンカラー（ドライケア込）</div>
-            <div class="menu-price">¥8,800〜</div>
-          </div>
-          <div class="menu-desc">フォルムや艶感にこだわり、丁寧に仕上げます！パラジェル無料＆フィルイン対応◎（オフがある方＋¥1,100）</div>
-        </div>
-        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
-      </div>
-
-      <div class="menu-card fade-in">
-        <div>
-          <div class="menu-header">
-            <div class="menu-name">カラーグラデーション（ドライケア込）</div>
+            <div class="menu-name">【HAND】カラーグラデーション（ドライケア込）</div>
             <div class="menu-price">¥8,200〜</div>
           </div>
           <div class="menu-desc">パラジェル無料&フィルイン対応◎ 500色以上豊富に揃えております（オフがある方＋¥1,100）</div>
@@ -434,10 +402,10 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">お洒落フレンチ ベースカラー込み</div>
-            <div class="menu-price">¥10,530</div>
+            <div class="menu-name">【HAND】マグネットワンカラー（ドライケア込）</div>
+            <div class="menu-price">¥8,800〜</div>
           </div>
-          <div class="menu-desc">フォルムや艶感にこだわり丁寧にお仕上げ。オフ・ケア・補強・ベースカラー込◎</div>
+          <div class="menu-desc">フォルムや艶感にこだわり丁寧に仕上げます！パラジェル無料＆フィルイン対応◎（オフがある方＋¥1,100）</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -445,10 +413,54 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">美爪ケア＋自爪風クリアジェルネイル</div>
-            <div class="menu-price">¥10,100〜</div>
+            <div class="menu-name">【HAND】Simpleデザインコース（オフ込）</div>
+            <div class="menu-price">¥8,200</div>
           </div>
-          <div class="menu-desc">ウォーターケアで丁寧に甘皮周りを綺麗にした後クリアジェルで補強しながらお爪を育てていくコースです。</div>
+          <div class="menu-desc">14種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎色変更可。オフ込み。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】selectコース（オフ込）</div>
+            <div class="menu-price">¥8,800</div>
+          </div>
+          <div class="menu-desc">30種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎色変更可。オフ込み。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】90分アートコース（オフ込）</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">パラジェル無料＆フィルイン対応◎デザイン持ち込み可能。残った時間でお好きなアートができます。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】お洒落フレンチ ベースカラー込</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">フォルムや艶感にこだわり丁寧に仕上げます！パラジェル無料＆フィルイン対応◎オフ・ベースカラー込。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】自爪風クリアジェル（ドライケア込）</div>
+            <div class="menu-price">¥6,800</div>
+          </div>
+          <div class="menu-desc">クリアジェルでお爪を補強しながら自爪風に見せてくれます。（オフがある方＋¥1,100）</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -460,10 +472,10 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">【FOOTオフ込み】90分コース</div>
-            <div class="menu-price">¥10,530</div>
+            <div class="menu-name">【FOOTオフ込み】シンプルコース（フットバス付）</div>
+            <div class="menu-price">¥9,300</div>
           </div>
-          <div class="menu-desc">ジェルオフ・フットバス込み◎持ち込みデザイン可能。お好きなデザインを楽しんでいただけます♪</div>
+          <div class="menu-desc">7種類の中から選べるシンプルなデザインコース♪ジェルオフ・フットバス込み。</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -474,7 +486,18 @@ footer {
             <div class="menu-name">【FOOTオフ込み】ジェルワンカラー</div>
             <div class="menu-price">¥9,300</div>
           </div>
-          <div class="menu-desc">ジェルオフ・フットバス込み。ニュアンスカラーからビビッドカラーまで500色以上豊富に揃っております。</div>
+          <div class="menu-desc">ジェルオフ・フットバス込み。500色以上豊富に揃っております。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【FOOTオフ込み】90分コース（フットバス付）</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">ジェルオフ・フットバス込み◎持ち込みデザイン可能。お好きなデザインを楽しんでいただけます♪</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -485,7 +508,7 @@ footer {
             <div class="menu-name">【FOOT】トータル美爪フットケアコース</div>
             <div class="menu-price">¥10,150</div>
           </div>
-          <div class="menu-desc">甘皮を丁寧にウォーターケアし、専用美容液を使用しながら足裏の角質をケアし、ふわふわに仕上げていきます。</div>
+          <div class="menu-desc">甘皮を丁寧にウォーターケアし、専用美容液を使用しながら足裏の角質をケアしふわふわに仕上げます。</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -500,7 +523,7 @@ footer {
             <div class="menu-name">【HAND】美爪ウォーターケア</div>
             <div class="menu-price">¥3,300〜</div>
           </div>
-          <div class="menu-desc">甘皮周りが気になる方へ！ウォーターケアでお爪をさらに美しく。（通常＋30分）</div>
+          <div class="menu-desc">甘皮周りが気になる方へ！ウォーターケアでお爪をさらに美しく。（通常コース追加時＋30分）</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -519,10 +542,21 @@ footer {
       <div class="menu-card fade-in">
         <div>
           <div class="menu-header">
-            <div class="menu-name">HAND 付け替えオフ / パーツオフ</div>
+            <div class="menu-name">HAND付け替えオフ / パーツオフ</div>
             <div class="menu-price">¥1,100</div>
           </div>
-          <div class="menu-desc">ネイルメニューに追加でご選択いただく付け替えオフメニューです。</div>
+          <div class="menu-desc">ワンカラーやデザインコースでオフがある方はネイルメニューとセットでご予約ください。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】ジェルオフのみ 10本</div>
+            <div class="menu-price">¥3,000</div>
+          </div>
+          <div class="menu-desc">ハンドジェルをオフした後、お爪の長さ/表面/形を整えさせていただきます。（他店オフ可）</div>
         </div>
         <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
       </div>
@@ -574,6 +608,8 @@ footer {
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const fadeElements = document.querySelectorAll('.fade-in');
+  
+  // スクロール検知
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -583,6 +619,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { threshold: 0.1 });
 
   fadeElements.forEach((el) => observer.observe(el));
+
+  // ページ読み込み時にファーストビュー（画面上部）にある要素を即座にふわっと表示
+  setTimeout(() => {
+    window.scrollTo(0, 0);
+    const heroContent = document.querySelector('.hero .fade-in');
+    if (heroContent) heroContent.classList.add('is-visible');
+  }, 100);
 });
 </script>
 
