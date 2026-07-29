@@ -29,7 +29,7 @@ a {
   color: inherit;
 }
 
-/* アニメーション用クラス */
+/* アニメーション */
 .fade-in {
   opacity: 0;
   transform: translateY(25px);
@@ -89,9 +89,6 @@ header {
   color: #fff;
   padding: 0 20px;
 }
-.hero-content {
-  max-width: 750px;
-}
 .hero-subtitle {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.1rem;
@@ -112,10 +109,9 @@ header {
   color: #f7f3ed;
   font-weight: 300;
   margin-bottom: 35px;
-  letter-spacing: 0.08em;
 }
 
-/* 共通コンテナ */
+/* コンテナ */
 .container {
   max-width: 900px;
   margin: 0 auto;
@@ -151,6 +147,23 @@ header {
   letter-spacing: 2px;
 }
 
+/* 特長バナー */
+.salon-features {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+.feature-tag {
+  background-color: #f3ece3;
+  color: #8c6f3d;
+  font-size: 0.82rem;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
 /* コンセプト */
 .concept-card {
   background: #ffffff;
@@ -175,107 +188,77 @@ header {
   line-height: 2;
 }
 
-/* フィーチャー（魅力） */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
-  margin-top: 50px;
-}
-.feature-item {
-  background: #fff;
-  padding: 35px 25px;
-  border-radius: 4px;
-  border: 1px solid #eee7de;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
-  text-align: center;
-}
-.feature-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  color: #c5a059;
-  margin-bottom: 10px;
-}
-.feature-item h3 {
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: #2b2521;
-  margin-bottom: 12px;
-}
-.feature-item p {
-  font-size: 0.88rem;
-  color: #6a625a;
-  line-height: 1.7;
-}
-
-/* メニュー・プライス */
+/* メニューエリア */
 .menu-section {
   background-color: #f4efe8;
   padding: 90px 20px;
 }
+.menu-category-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #2b2521;
+  border-bottom: 1px solid #c5a059;
+  padding-bottom: 8px;
+  margin: 40px 0 25px;
+  letter-spacing: 2px;
+}
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 25px;
-  max-width: 900px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 .menu-card {
   background: #fff;
-  padding: 30px;
+  padding: 25px;
   border-radius: 4px;
-  border-top: 3px solid #c5a059;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+  border-left: 3px solid #c5a059;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.menu-card h3 {
-  font-size: 1.1rem;
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.menu-name {
+  font-size: 1rem;
   font-weight: 500;
   color: #2b2521;
-  margin-bottom: 8px;
 }
 .menu-price {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   color: #a37d38;
-  margin-bottom: 15px;
   font-weight: 600;
-}
-.menu-price span {
-  font-size: 0.8rem;
-  color: #777;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-weight: normal;
+  white-space: nowrap;
+  margin-left: 10px;
 }
 .menu-desc {
   font-size: 0.85rem;
   color: #666;
-  line-height: 1.7;
+  line-height: 1.6;
+  margin-bottom: 15px;
 }
-
-/* ギャラリー（写真） */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-.gallery-item {
-  position: relative;
+.menu-btn {
+  display: inline-block;
+  text-align: center;
+  background-color: #faf7f2;
+  color: #8c6f3d;
+  border: 1px solid #c5a059;
+  padding: 8px;
   border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  font-size: 0.8rem;
+  transition: all 0.3s;
 }
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-.gallery-item:hover img {
-  transform: scale(1.05);
+.menu-btn:hover {
+  background-color: #c5a059;
+  color: #fff;
 }
 
-/* CTA（予約ボタンエリア） */
+/* CTA */
 .cta-section {
   text-align: center;
   background: linear-gradient(rgba(43, 37, 33, 0.9), rgba(43, 37, 33, 0.9)), url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
@@ -288,11 +271,6 @@ header {
   letter-spacing: 4px;
   margin-bottom: 15px;
   color: #f3e5ce;
-}
-.cta-text {
-  font-size: 0.95rem;
-  color: #dddddd;
-  margin-bottom: 35px;
 }
 .btn-gold {
   display: inline-block;
@@ -308,7 +286,6 @@ header {
 }
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(170, 130, 44, 0.5);
 }
 
 /* 店舗情報 */
@@ -319,7 +296,6 @@ header {
   border-radius: 4px;
   overflow: hidden;
   border: 1px solid #eee7de;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
 }
 .info-table th, .info-table td {
   padding: 20px;
@@ -341,14 +317,6 @@ footer {
   padding: 30px 20px;
   font-size: 0.8rem;
 }
-
-@media (max-width: 600px) {
-  .hero h1 { font-size: 1.5rem; }
-  .section-title h2 { font-size: 1.8rem; }
-  .concept-card { padding: 35px 20px; }
-  header { padding: 15px 20px; }
-  .logo { font-size: 1.8rem; }
-}
 </style>
 </head>
 <body>
@@ -358,17 +326,24 @@ footer {
   <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="header-btn">Hot Pepperで予約</a>
 </header>
 
-<!-- ヒーローエリア -->
 <section class="hero">
   <div class="hero-content fade-in">
     <div class="hero-subtitle">Private Nail Salon</div>
     <h1>理想とお悩みに寄り添う<br>洗練された大人のためのプライベート空間</h1>
     <p>日常にさりげない華やかさと、品のある美しさを。</p>
-    <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">ご予約・空き確認はこちら</a>
+
+    <div class="salon-features">
+      <span class="feature-tag">パラジェル無料</span>
+      <span class="feature-tag">フィルイン対応◎</span>
+      <span class="feature-tag">カラー500色以上</span>
+    </div>
+    
+    <div style="margin-top: 30px;">
+      <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">空席確認・予約する</a>
+    </div>
   </div>
 </section>
 
-<!-- コンセプト -->
 <section class="container">
   <div class="section-title fade-in">
     <h2>CONCEPT</h2>
@@ -384,87 +359,188 @@ footer {
       トレンドを取り入れつつも上品さを大切にしたデザインで、毎日をもっと素敵に。
     </p>
     <p>
-      お爪に優しい丁寧なケアと、落ち着いたプライベート空間で<br>
-      心地よい時間と最高のお手元をお届けいたします。
+      自爪に優しいパラジェル＆フィルイン施工、豊富な500色以上のカラーを取り揃え、<br>
+      落ち着いたプライベート空間で心地よい施術時間をお届けいたします。
     </p>
   </div>
-
-  <div class="features-grid">
-    <div class="feature-item fade-in">
-      <div class="feature-number">01</div>
-      <h3>丁寧なヒアリング＆ケア</h3>
-      <p>お爪の状態や毎日の生活スタイルに合わせ、自爪の健康を守る丁寧なオフ・下処理を徹底しています。</p>
-    </div>
-    <div class="feature-item fade-in">
-      <div class="feature-number">02</div>
-      <h3>上品×トレンドデザイン</h3>
-      <p>肌馴染みの良い絶妙なニュアンスカラーや、手元を美しく見せる上品で優美なデザインが得意です。</p>
-    </div>
-    <div class="feature-item fade-in">
-      <div class="feature-number">03</div>
-      <h3>くつろぎの完全個室</h3>
-      <p>周りの目を気にせずゆったりとお寛ぎいただける、上質なプライベート空間をご用意しております。</p>
-    </div>
-  </div>
 </section>
 
-<!-- メニュー -->
+<!-- メニューセクション -->
 <section class="menu-section">
   <div class="section-title fade-in">
-    <h2>RECOMMEND MENU</h2>
-    <span>おすすめメニュー</span>
+    <h2>MENU & PRICE</h2>
+    <span>メニュー一覧</span>
   </div>
-  
-  <div class="menu-grid">
-    <div class="menu-card fade-in">
-      <h3>ニュアンス＆トレンド定額コース</h3>
-      <div class="menu-price">7,980円〜 <span>(税込)</span></div>
-      <p class="menu-desc">季節感とトレンドを取り入れた上品なデザインサンプルからお選びいただけます。カラー変更も可能です。</p>
+
+  <div class="container" style="padding: 0;">
+    <!-- HAND MENU -->
+    <div class="menu-category-title fade-in">HAND MENU</div>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">90分アートコース（オフ・ドライケア込）</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">パラジェル無料＆フィルイン対応◎デザイン持ち込み可能。オフ・ケア・補強など含め、残った時間でお好きなアートができます。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">selectコース（オフ・ドライケア込）</div>
+            <div class="menu-price">¥8,800</div>
+          </div>
+          <div class="menu-desc">30種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎長さだし、補強は別途。色変更可。オフ込み。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">Simpleデザインコース（オフ・ドライケア込）</div>
+            <div class="menu-price">¥8,200</div>
+          </div>
+          <div class="menu-desc">14種類の中から選べるデザインコース♪パラジェル無料＆フィルイン対応◎色変更可。オフ込み。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">マグネットワンカラー（ドライケア込）</div>
+            <div class="menu-price">¥8,800〜</div>
+          </div>
+          <div class="menu-desc">フォルムや艶感にこだわり、丁寧に仕上げます！パラジェル無料＆フィルイン対応◎（オフがある方＋¥1,100）</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">カラーグラデーション（ドライケア込）</div>
+            <div class="menu-price">¥8,200〜</div>
+          </div>
+          <div class="menu-desc">パラジェル無料&フィルイン対応◎ 500色以上豊富に揃えております（オフがある方＋¥1,100）</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">お洒落フレンチ ベースカラー込み</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">フォルムや艶感にこだわり丁寧にお仕上げ。オフ・ケア・補強・ベースカラー込◎</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">美爪ケア＋自爪風クリアジェルネイル</div>
+            <div class="menu-price">¥10,100〜</div>
+          </div>
+          <div class="menu-desc">ウォーターケアで丁寧に甘皮周りを綺麗にした後クリアジェルで補強しながらお爪を育てていくコースです。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
     </div>
 
-    <div class="menu-card fade-in">
-      <h3>持ち込み画像OK★デザインコース</h3>
-      <div class="menu-price">8,980円〜 <span>(税込)</span></div>
-      <p class="menu-desc">ご希望のイメージを再現。カウンセリングを通してお客様に一番似合う色味やバランスをご提案いたします。</p>
+    <!-- FOOT MENU -->
+    <div class="menu-category-title fade-in">FOOT MENU</div>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【FOOTオフ込み】90分コース</div>
+            <div class="menu-price">¥10,530</div>
+          </div>
+          <div class="menu-desc">ジェルオフ・フットバス込み◎持ち込みデザイン可能。お好きなデザインを楽しんでいただけます♪</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【FOOTオフ込み】ジェルワンカラー</div>
+            <div class="menu-price">¥9,300</div>
+          </div>
+          <div class="menu-desc">ジェルオフ・フットバス込み。ニュアンスカラーからビビッドカラーまで500色以上豊富に揃っております。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【FOOT】トータル美爪フットケアコース</div>
+            <div class="menu-price">¥10,150</div>
+          </div>
+          <div class="menu-desc">甘皮を丁寧にウォーターケアし、専用美容液を使用しながら足裏の角質をケアし、ふわふわに仕上げていきます。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
     </div>
 
-    <div class="menu-card fade-in">
-      <h3>美爪ケア＆ワンカラー/グラデーション</h3>
-      <div class="menu-price">6,500円〜 <span>(税込)</span></div>
-      <p class="menu-desc">丁寧な甘皮ケア付き。お肌が綺麗に見える肌馴染み抜群のシアーカラー・ニュアンスカラーを多数ご用意。</p>
+    <!-- CARE & OFF MENU -->
+    <div class="menu-category-title fade-in">CARE & OFF</div>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【HAND】美爪ウォーターケア</div>
+            <div class="menu-price">¥3,300〜</div>
+          </div>
+          <div class="menu-desc">甘皮周りが気になる方へ！ウォーターケアでお爪をさらに美しく。（通常＋30分）</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">【FOOT】もちもち足裏角質ケア</div>
+            <div class="menu-price">¥3,600</div>
+          </div>
+          <div class="menu-desc">専用美容液を使用しながら足裏の角質をケアし、ふわふわに仕上げていきます。（フットバス込）</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div>
+          <div class="menu-header">
+            <div class="menu-name">HAND 付け替えオフ / パーツオフ</div>
+            <div class="menu-price">¥1,100</div>
+          </div>
+          <div class="menu-desc">ネイルメニューに追加でご選択いただく付け替えオフメニューです。</div>
+        </div>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="menu-btn">予約する</a>
+      </div>
     </div>
+
   </div>
 </section>
 
-<!-- ギャラリー -->
-<section class="container">
-  <div class="section-title fade-in">
-    <h2>DESIGN GALLERY</h2>
-    <span>施術ギャラリー</span>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-item fade-in">
-      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン1">
-    </div>
-    <div class="gallery-item fade-in">
-      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン2">
-    </div>
-    <div class="gallery-item fade-in">
-      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン3">
-    </div>
-  </div>
-</section>
-
-<!-- CTAエリア -->
+<!-- CTA -->
 <section class="cta-section">
   <div class="fade-in">
     <div class="cta-title">RESERVATION</div>
-    <p class="cta-text">WEB予約（Hot Pepper Beauty）にて24時間ご予約を承っております。</p>
-    <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">Hot Pepper Beautyで予約する</a>
+    <p style="color: #ddd; margin-bottom: 30px;">24時間いつでもHot Pepper Beautyより即時予約が可能です。</p>
+    <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">Hot Pepper Beautyで空席確認・予約</a>
   </div>
 </section>
 
-<!-- サロン情報 -->
+<!-- 店舗情報 -->
 <section class="container">
   <div class="section-title fade-in">
     <h2>SALON INFO</h2>
@@ -477,19 +553,15 @@ footer {
       <td>LI'A（リア）プライベートネイルサロン</td>
     </tr>
     <tr>
+      <th>特徴</th>
+      <td>パラジェル無料 / フィルイン対応 / 500色以上 / 完全個室プライベート空間</td>
+    </tr>
+    <tr>
       <th>所在地</th>
       <td>千葉県船橋市本郷町（西船橋駅徒歩圏内 / 詳細はご予約時にお伝えいたします）</td>
     </tr>
     <tr>
-      <th>営業時間</th>
-      <td>10:00 〜 19:00（最終受付はメニューにより異なります）</td>
-    </tr>
-    <tr>
-      <th>定休日</th>
-      <td>不定休</td>
-    </tr>
-    <tr>
-      <th>ご予約</th>
+      <th>ご予約方法</th>
       <td>Hot Pepper Beauty / Instagram DM / LINE公式アカウント</td>
     </tr>
   </table>
@@ -499,20 +571,16 @@ footer {
   <p>&copy; LI'A Private Nail Salon. All Rights Reserved. (Demo Site)</p>
 </footer>
 
-<!-- アニメーション用JavaScript -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const fadeElements = document.querySelectorAll('.fade-in');
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
       }
     });
-  }, {
-    threshold: 0.15
-  });
+  }, { threshold: 0.1 });
 
   fadeElements.forEach((el) => observer.observe(el));
 });
