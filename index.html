@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LI'A | 西船橋のプライベートネイルサロン</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* 基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Noto Sans JP', "Helvetica Neue", Arial, sans-serif;
+  color: #3d3733;
+  background-color: #faf7f2;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* アニメーション用クラス */
+.fade-in {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ヘッダー */
+header {
+  background-color: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 18px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 192, 169, 0.3);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  letter-spacing: 5px;
+  color: #2b2521;
+  font-weight: 500;
+}
+.header-btn {
+  background: linear-gradient(135deg, #c5a059 0%, #a37d38 100%);
+  color: #fff;
+  padding: 9px 22px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+}
+.header-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ヒーローセクション */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  background: linear-gradient(rgba(35, 30, 26, 0.35), rgba(35, 30, 26, 0.35)), 
+              url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+}
+.hero-content {
+  max-width: 750px;
+}
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  letter-spacing: 6px;
+  color: #f3e5ce;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero p {
+  font-size: 0.95rem;
+  color: #f7f3ed;
+  font-weight: 300;
+  margin-bottom: 35px;
+  letter-spacing: 0.08em;
+}
+
+/* 共通コンテナ */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 90px 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.section-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 5px;
+  color: #221d1a;
+  position: relative;
+  display: inline-block;
+}
+.section-title h2::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background-color: #c5a059;
+  margin: 12px auto 0;
+}
+.section-title span {
+  display: block;
+  font-size: 0.78rem;
+  color: #9c8e82;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+/* コンセプト */
+.concept-card {
+  background: #ffffff;
+  padding: 50px 40px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(60, 50, 40, 0.03);
+  border: 1px solid #eee7de;
+  text-align: center;
+  position: relative;
+}
+.concept-card::before {
+  content: '';
+  position: absolute;
+  top: 12px; left: 12px; right: 12px; bottom: 12px;
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  pointer-events: none;
+}
+.concept-card p {
+  font-size: 0.98rem;
+  margin-bottom: 22px;
+  color: #4a433e;
+  line-height: 2;
+}
+
+/* フィーチャー（魅力） */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+.feature-item {
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 4px;
+  border: 1px solid #eee7de;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+  text-align: center;
+}
+.feature-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: #c5a059;
+  margin-bottom: 10px;
+}
+.feature-item h3 {
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #2b2521;
+  margin-bottom: 12px;
+}
+.feature-item p {
+  font-size: 0.88rem;
+  color: #6a625a;
+  line-height: 1.7;
+}
+
+/* メニュー・プライス */
+.menu-section {
+  background-color: #f4efe8;
+  padding: 90px 20px;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.menu-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 4px;
+  border-top: 3px solid #c5a059;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+}
+.menu-card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #2b2521;
+  margin-bottom: 8px;
+}
+.menu-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #a37d38;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.menu-price span {
+  font-size: 0.8rem;
+  color: #777;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: normal;
+}
+.menu-desc {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ギャラリー（写真） */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* CTA（予約ボタンエリア） */
+.cta-section {
+  text-align: center;
+  background: linear-gradient(rgba(43, 37, 33, 0.9), rgba(43, 37, 33, 0.9)), url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  color: #fff;
+  padding: 80px 20px;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  color: #f3e5ce;
+}
+.cta-text {
+  font-size: 0.95rem;
+  color: #dddddd;
+  margin-bottom: 35px;
+}
+.btn-gold {
+  display: inline-block;
+  background: linear-gradient(135deg, #d4af37 0%, #aa822c 100%);
+  color: #fff;
+  padding: 18px 45px;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(170, 130, 44, 0.35);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(170, 130, 44, 0.5);
+}
+
+/* 店舗情報 */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #eee7de;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+}
+.info-table th, .info-table td {
+  padding: 20px;
+  border-bottom: 1px solid #f5efe8;
+  font-size: 0.9rem;
+}
+.info-table th {
+  width: 30%;
+  background-color: #fcfaf7;
+  color: #5a5047;
+  font-weight: 400;
+  text-align: left;
+}
+
+footer {
+  background-color: #221d1a;
+  color: #8c827a;
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.5rem; }
+  .section-title h2 { font-size: 1.8rem; }
+  .concept-card { padding: 35px 20px; }
+  header { padding: 15px 20px; }
+  .logo { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LI'A</div>
+  <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="header-btn">Hot Pepperで予約</a>
+</header>
+
+<!-- ヒーローエリア -->
+<section class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-subtitle">Private Nail Salon</div>
+    <h1>理想とお悩みに寄り添う<br>洗練された大人のためのプライベート空間</h1>
+    <p>日常にさりげない華やかさと、品のある美しさを。</p>
+    <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">ご予約・空き確認はこちら</a>
+  </div>
+</section>
+
+<!-- コンセプト -->
+<section class="container">
+  <div class="section-title fade-in">
+    <h2>CONCEPT</h2>
+    <span>コンセプト</span>
+  </div>
+  
+  <div class="concept-card fade-in">
+    <p>
+      当サロンでは、お客様それぞれの理想やお悩みに寄り添い、<br>
+      丁寧なカウンセリングでご希望をしっかりヒアリングすることを大切にしています。
+    </p>
+    <p>
+      トレンドを取り入れつつも上品さを大切にしたデザインで、毎日をもっと素敵に。
+    </p>
+    <p>
+      お爪に優しい丁寧なケアと、落ち着いたプライベート空間で<br>
+      心地よい時間と最高のお手元をお届けいたします。
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-item fade-in">
+      <div class="feature-number">01</div>
+      <h3>丁寧なヒアリング＆ケア</h3>
+      <p>お爪の状態や毎日の生活スタイルに合わせ、自爪の健康を守る丁寧なオフ・下処理を徹底しています。</p>
+    </div>
+    <div class="feature-item fade-in">
+      <div class="feature-number">02</div>
+      <h3>上品×トレンドデザイン</h3>
+      <p>肌馴染みの良い絶妙なニュアンスカラーや、手元を美しく見せる上品で優美なデザインが得意です。</p>
+    </div>
+    <div class="feature-item fade-in">
+      <div class="feature-number">03</div>
+      <h3>くつろぎの完全個室</h3>
+      <p>周りの目を気にせずゆったりとお寛ぎいただける、上質なプライベート空間をご用意しております。</p>
+    </div>
+  </div>
+</section>
+
+<!-- メニュー -->
+<section class="menu-section">
+  <div class="section-title fade-in">
+    <h2>RECOMMEND MENU</h2>
+    <span>おすすめメニュー</span>
+  </div>
+  
+  <div class="menu-grid">
+    <div class="menu-card fade-in">
+      <h3>ニュアンス＆トレンド定額コース</h3>
+      <div class="menu-price">7,980円〜 <span>(税込)</span></div>
+      <p class="menu-desc">季節感とトレンドを取り入れた上品なデザインサンプルからお選びいただけます。カラー変更も可能です。</p>
+    </div>
+
+    <div class="menu-card fade-in">
+      <h3>持ち込み画像OK★デザインコース</h3>
+      <div class="menu-price">8,980円〜 <span>(税込)</span></div>
+      <p class="menu-desc">ご希望のイメージを再現。カウンセリングを通してお客様に一番似合う色味やバランスをご提案いたします。</p>
+    </div>
+
+    <div class="menu-card fade-in">
+      <h3>美爪ケア＆ワンカラー/グラデーション</h3>
+      <div class="menu-price">6,500円〜 <span>(税込)</span></div>
+      <p class="menu-desc">丁寧な甘皮ケア付き。お肌が綺麗に見える肌馴染み抜群のシアーカラー・ニュアンスカラーを多数ご用意。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ギャラリー -->
+<section class="container">
+  <div class="section-title fade-in">
+    <h2>DESIGN GALLERY</h2>
+    <span>施術ギャラリー</span>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン1">
+    </div>
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン2">
+    </div>
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="ネイルデザイン3">
+    </div>
+  </div>
+</section>
+
+<!-- CTAエリア -->
+<section class="cta-section">
+  <div class="fade-in">
+    <div class="cta-title">RESERVATION</div>
+    <p class="cta-text">WEB予約（Hot Pepper Beauty）にて24時間ご予約を承っております。</p>
+    <a href="https://beauty.hotpepper.jp/kr/slnH000778710/" target="_blank" class="btn-gold">Hot Pepper Beautyで予約する</a>
+  </div>
+</section>
+
+<!-- サロン情報 -->
+<section class="container">
+  <div class="section-title fade-in">
+    <h2>SALON INFO</h2>
+    <span>サロン情報</span>
+  </div>
+  
+  <table class="info-table fade-in">
+    <tr>
+      <th>サロン名</th>
+      <td>LI'A（リア）プライベートネイルサロン</td>
+    </tr>
+    <tr>
+      <th>所在地</th>
+      <td>千葉県船橋市本郷町（西船橋駅徒歩圏内 / 詳細はご予約時にお伝えいたします）</td>
+    </tr>
+    <tr>
+      <th>営業時間</th>
+      <td>10:00 〜 19:00（最終受付はメニューにより異なります）</td>
+    </tr>
+    <tr>
+      <th>定休日</th>
+      <td>不定休</td>
+    </tr>
+    <tr>
+      <th>ご予約</th>
+      <td>Hot Pepper Beauty / Instagram DM / LINE公式アカウント</td>
+    </tr>
+  </table>
+</section>
+
+<footer>
+  <p>&copy; LI'A Private Nail Salon. All Rights Reserved. (Demo Site)</p>
+</footer>
+
+<!-- アニメーション用JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const fadeElements = document.querySelectorAll('.fade-in');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  fadeElements.forEach((el) => observer.observe(el));
+});
+</script>
+
+</body>
+</html>
